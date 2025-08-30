@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Search Agent - Resume-Based Job Hunting</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .upload-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 60px 20px;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f8f9ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .profile-card {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-right: 20px;
+        }
+
+        .profile-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .job-card.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .job-company {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .job-location {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .job-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .job-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .application-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #e9ecef;
+        }
+
+        .application-item.success {
+            border-left-color: #28a745;
+        }
+
+        .application-item.failed {
+            border-left-color: #dc3545;
+        }
+
+        .application-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .job-score {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> AI Job Search Agent</h1>
+            <p>Intelligent resume-based job hunting with auto-application</p>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('upload')">
+                    <i class="fas fa-upload"></i> Resume Upload
+                </div>
+                <div class="tab" onclick="showTab('jobs')">
+                    <i class="fas fa-search"></i> Job Search
+                </div>
+                <div class="tab" onclick="showTab('applications')">
+                    <i class="fas fa-paper-plane"></i> Applications
+                </div>
+                <div class="tab" onclick="showTab('analytics')">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </div>
+            </div>
+
+            <!-- Resume Upload Tab -->
+            <div id="upload" class="tab-content active">
+                <div class="upload-section">
+                    <h2>Upload Your Resume</h2>
+                    <p>Upload your resume to get started with intelligent job matching</p>
+                    
+                    <div class="upload-area" onclick="document.getElementById('resumeFile').click()">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <div class="upload-text">
+                            <strong>Click to upload</strong> or drag and drop your resume here
+                        </div>
+                        <p>Supports PDF, DOCX, and TXT files</p>
+                    </div>
+                    
+                    <input type="file" id="resumeFile" class="file-input" accept=".pdf,.docx,.txt" onchange="handleFileUpload(this)">
+                    
+                    <div id="uploadProgress" class="progress-bar" style="display: none;">
+                        <div class="progress-fill"></div>
+                    </div>
+                    
+                    <div id="profileCard" class="profile-card" style="display: none;">
+                        <!-- Profile information will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Search Tab -->
+            <div id="jobs" class="tab-content">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2>Find Relevant Jobs</h2>
+                    <p>Jobs are automatically matched based on your resume profile</p>
+                    <button class="btn" onclick="searchJobs()" id="searchBtn">
+                        <i class="fas fa-search"></i> Search Jobs
+                    </button>
+                </div>
+
+                <div id="jobResults" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Found <span id="jobCount">0</span> relevant jobs</h3>
+                        <button class="btn btn-success" onclick="applyToSelectedJobs()" id="applyBtn" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Apply to Selected
+                        </button>
+                    </div>
+                    <div id="jobList">
+                        <!-- Job cards will be displayed here -->
+                    </div>
+                </div>
+
+                <div id="jobsLoading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Searching for relevant jobs...</p>
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div id="applications" class="tab-content">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2>Application History</h2>
+                    <p>Track all your job applications and their status</p>
+                    <button class="btn" onclick="loadApplicationHistory()">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="applicationStats" class="stats-grid" style="display: none;">
+                    <!-- Application statistics will be displayed here -->
+                </div>
+
+                <div id="applicationList">
+                    <!-- Application items will be displayed here -->
+                </div>
+
+                <div id="applicationsLoading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading application history...</p>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-content">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2>Analytics & Reports</h2>
+                    <p>Comprehensive insights into your job search performance</p>
+                    <button class="btn" onclick="generateDailyReport()">
+                        <i class="fas fa-chart-line"></i> Generate Daily Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadReport()" style="margin-left: 10px;">
+                        <i class="fas fa-download"></i> Download Report
+                    </button>
+                </div>
+
+                <div id="analyticsContent">
+                    <!-- Analytics content will be displayed here -->
+                </div>
+
+                <div id="analyticsLoading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Generating analytics...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+
+    <script>
+        let currentProfile = null;
+        let currentJobs = [];
+        let selectedJobIds = new Set();
+
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // File upload handling
+        function handleFileUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // Show progress bar
+            document.getElementById('uploadProgress').style.display = 'block';
+            const progressFill = document.querySelector('.progress-fill');
+            
+            // Simulate progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressFill.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    uploadResume(file);
+                }
+            }, 100);
+        }
+
+        // Resume upload
+        async function uploadResume(file) {
+            const formData = new FormData();
+            formData.append('resume', file);
+
+            try {
+                const response = await fetch('/upload_resume', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentProfile = result.profile;
+                    showAlert('Resume uploaded and parsed successfully!', 'success');
+                    displayProfile(result.profile);
+                    document.getElementById('uploadProgress').style.display = 'none';
+                } else {
+                    showAlert(result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error uploading resume: ' + error.message, 'error');
+            }
+        }
+
+        // Display profile
+        function displayProfile(profile) {
+            const profileCard = document.getElementById('profileCard');
+            profileCard.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${profile.name.charAt(0).toUpperCase()}</div>
+                    <div class="profile-info">
+                        <h3>${profile.name}</h3>
+                        <p>${profile.email}</p>
+                        <p>${profile.years_experience} years of experience</p>
+                    </div>
+                </div>
+                <div>
+                    <h4>Skills:</h4>
+                    <div class="skills-list">
+                        ${profile.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4>Target Roles:</h4>
+                    <div class="skills-list">
+                        ${profile.target_roles.map(role => `<span class="skill-tag">${role}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            profileCard.style.display = 'block';
+        }
+
+        // Search jobs
+        async function searchJobs() {
+            if (!currentProfile) {
+                showAlert('Please upload a resume first', 'error');
+                return;
+            }
+
+            document.getElementById('jobsLoading').style.display = 'block';
+            document.getElementById('jobResults').style.display = 'none';
+
+            try {
+                const response = await fetch('/search_jobs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ max_results: 50 })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentJobs = result.jobs;
+                    displayJobs(result.jobs);
+                    document.getElementById('jobCount').textContent = result.total_found;
+                    document.getElementById('jobResults').style.display = 'block';
+                } else {
+                    showAlert(result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error searching jobs: ' + error.message, 'error');
+            } finally {
+                document.getElementById('jobsLoading').style.display = 'none';
+            }
+        }
+
+        // Display jobs
+        function displayJobs(jobs) {
+            const jobList = document.getElementById('jobList');
+            jobList.innerHTML = '';
+
+            jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.onclick = () => toggleJobSelection(job.id);
+                
+                jobCard.innerHTML = `
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">${job.title}</div>
+                            <div class="job-company">${job.company}</div>
+                            <div class="job-location">
+                                <i class="fas fa-map-marker-alt"></i> ${job.location}
+                            </div>
+                        </div>
+                        <div class="job-score">${job.score}</div>
+                    </div>
+                    <div class="job-description">${job.description}</div>
+                    <div class="job-meta">
+                        <span><i class="fas fa-briefcase"></i> ${job.experience_level || 'Not specified'}</span>
+                        <span><i class="fas fa-clock"></i> ${job.job_type || 'Not specified'}</span>
+                        <span><i class="fas fa-home"></i> ${job.remote_work ? 'Remote' : 'On-site'}</span>
+                    </div>
+                    <input type="checkbox" class="checkbox" id="job_${job.id}" onchange="toggleJobSelection('${job.id}')">
+                    <label for="job_${job.id}">Select for application</label>
+                `;
+                
+                jobList.appendChild(jobCard);
+            });
+        }
+
+        // Toggle job selection
+        function toggleJobSelection(jobId) {
+            if (selectedJobIds.has(jobId)) {
+                selectedJobIds.delete(jobId);
+                document.getElementById(`job_${jobId}`).checked = false;
+            } else {
+                selectedJobIds.add(jobId);
+                document.getElementById(`job_${jobId}`).checked = true;
+            }
+            
+            // Show/hide apply button
+            const applyBtn = document.getElementById('applyBtn');
+            if (selectedJobIds.size > 0) {
+                applyBtn.style.display = 'inline-block';
+            } else {
+                applyBtn.style.display = 'none';
+            }
+        }
+
+        // Apply to selected jobs
+        async function applyToSelectedJobs() {
+            if (selectedJobIds.size === 0) {
+                showAlert('Please select jobs to apply to', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/auto_apply', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        job_ids: Array.from(selectedJobIds),
+                        max_applications: selectedJobIds.size
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert(result.message, 'success');
+                    selectedJobIds.clear();
+                    document.getElementById('applyBtn').style.display = 'none';
+                    // Uncheck all checkboxes
+                    selectedJobIds.forEach(id => {
+                        const checkbox = document.getElementById(`job_${id}`);
+                        if (checkbox) checkbox.checked = false;
+                    });
+                } else {
+                    showAlert(result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error applying to jobs: ' + error.message, 'error');
+            }
+        }
+
+        // Load application history
+        async function loadApplicationHistory() {
+            document.getElementById('applicationsLoading').style.display = 'block';
+            document.getElementById('applicationStats').style.display = 'none';
+            document.getElementById('applicationList').innerHTML = '';
+
+            try {
+                const response = await fetch('/get_application_history');
+                const result = await response.json();
+
+                if (result.success) {
+                    displayApplicationStats(result);
+                    displayApplications(result.applications);
+                } else {
+                    showAlert(result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error loading applications: ' + error.message, 'error');
+            } finally {
+                document.getElementById('applicationsLoading').style.display = 'none';
+            }
+        }
+
+        // Display application statistics
+        function displayApplicationStats(result) {
+            const statsContainer = document.getElementById('applicationStats');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${result.total_applications}</div>
+                    <div class="stat-label">Total Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${result.applications.filter(app => app.status === 'success').length}</div>
+                    <div class="stat-label">Successful</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${result.applications.filter(app => app.status === 'failed').length}</div>
+                    <div class="stat-label">Failed</div>
+                </div>
+            `;
+            statsContainer.style.display = 'grid';
+        }
+
+        // Display applications
+        function displayApplications(applications) {
+            const appList = document.getElementById('applicationList');
+            appList.innerHTML = '';
+
+            applications.forEach(app => {
+                const appItem = document.createElement('div');
+                appItem.className = `application-item ${app.status}`;
+                
+                appItem.innerHTML = `
+                    <div class="application-header">
+                        <div>
+                            <h4>${app.position}</h4>
+                            <p>${app.company}</p>
+                        </div>
+                        <span class="status-badge ${app.status}">${app.status}</span>
+                    </div>
+                    <p><strong>Applied:</strong> ${new Date(app.applied_date).toLocaleDateString()}</p>
+                    ${app.error_message ? `<p><strong>Error:</strong> ${app.error_message}</p>` : ''}
+                    <a href="${app.application_url}" target="_blank" class="btn btn-secondary" style="margin-top: 10px;">
+                        <i class="fas fa-external-link-alt"></i> View Job
+                    </a>
+                `;
+                
+                appList.appendChild(appItem);
+            });
+        }
+
+        // Generate daily report
+        async function generateDailyReport() {
+            document.getElementById('analyticsLoading').style.display = 'block';
+            document.getElementById('analyticsContent').innerHTML = '';
+
+            try {
+                const response = await fetch('/get_daily_report');
+                const result = await response.json();
+
+                if (result.success) {
+                    displayDailyReport(result.report);
+                } else {
+                    showAlert(result.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error generating report: ' + error.message, 'error');
+            } finally {
+                document.getElementById('analyticsLoading').style.display = 'none';
+            }
+        }
+
+        // Display daily report
+        function displayDailyReport(report) {
+            const content = document.getElementById('analyticsContent');
+            
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${report.daily_applications.total_applications}</div>
+                        <div class="stat-label">Today's Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${report.daily_applications.successful_applications}</div>
+                        <div class="stat-label">Successful</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${report.daily_applications.failed_applications}</div>
+                        <div class="stat-label">Failed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${Math.round(report.daily_applications.summary.total_success_rate)}%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>Resume Profile Summary</h3>
+                    <p><strong>Name:</strong> ${report.resume_profile.name}</p>
+                    <p><strong>Experience:</strong> ${report.resume_profile.years_experience} years</p>
+                    <p><strong>Skills:</strong> ${report.resume_profile.skills_count}</p>
+                    <p><strong>Target Roles:</strong> ${report.resume_profile.target_roles.join(', ')}</p>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>System Status</h3>
+                    <p><strong>Auto-apply:</strong> ${report.system_status.auto_apply_enabled ? 'Enabled' : 'Disabled'}</p>
+                    <p><strong>Max Daily Applications:</strong> ${report.system_status.max_daily_applications}</p>
+                    <p><strong>Search Frequency:</strong> ${report.system_status.search_frequency}</p>
+                </div>
+            `;
+        }
+
+        // Download report
+        async function downloadReport() {
+            try {
+                const response = await fetch('/download_report');
+                const blob = await response.blob();
+                
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'daily_report.json';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                showAlert('Report downloaded successfully!', 'success');
+            } catch (error) {
+                showAlert('Error downloading report: ' + error.message, 'error');
+            }
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.textContent = message;
+            
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Drag and drop functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.querySelector('.upload-area');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('resumeFile').files = files;
+                    handleFileUpload(document.getElementById('resumeFile'));
+                }
+            });
+        });
+
+        // Auto-load application history when tab is shown
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('tab') && e.target.textContent.includes('Applications')) {
+                setTimeout(loadApplicationHistory, 100);
+            }
+        });
+    </script>
+</body>
+</html>
