@@ -1,0 +1,45 @@
+{
+  "user_preferences": {
+    "keywords": ["python", "software engineer", "developer", "full stack"],
+    "locations": ["remote", "san francisco", "new york", "austin", "seattle"],
+    "experience_level": "mid",
+    "job_type": "full-time",
+    "salary_range": {
+      "min": 80000,
+      "max": 150000
+    },
+    "skills": ["python", "javascript", "react", "aws", "docker", "kubernetes"],
+    "industries": ["technology", "fintech", "healthcare", "e-commerce"],
+    "remote_preference": "hybrid",
+    "company_size": ["startup", "mid-size", "enterprise"]
+  },
+  "search_sources": {
+    "indeed": true,
+    "linkedin": true,
+    "glassdoor": true,
+    "github_jobs": true,
+    "stack_overflow": true,
+    "angel_list": true
+  },
+  "search_filters": {
+    "max_results": 50,
+    "date_range": "30",
+    "include_remote": true,
+    "exclude_keywords": ["senior", "lead", "manager", "director"],
+    "include_keywords": ["python", "javascript", "react"],
+    "min_salary": 70000,
+    "max_salary": 200000
+  },
+  "notification_settings": {
+    "email_notifications": false,
+    "daily_digest": true,
+    "new_job_alerts": true,
+    "salary_alerts": true
+  },
+  "export_settings": {
+    "default_format": "json",
+    "include_contact_info": true,
+    "include_company_details": true,
+    "auto_export": false
+  }
+}
