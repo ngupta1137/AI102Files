@@ -1,3 +1,4 @@
+# Core dependencies
 requests>=2.28.0
 beautifulsoup4>=4.11.0
 lxml>=4.9.0
@@ -6,3 +7,19 @@ webdriver-manager>=3.8.0
 pandas>=1.5.0
 numpy>=1.24.0
 python-dotenv>=1.0.0
+
+# Resume parsing
+PyPDF2>=3.0.0
+python-docx>=0.8.11
+spacy>=3.5.0
+
+# Web application
+Flask>=2.3.0
+Flask-CORS>=4.0.0
+Werkzeug>=2.3.0
+
+# Scheduling and automation
+schedule>=1.2.0
+
+# Data processing
+dataclasses-json>=0.5.0
